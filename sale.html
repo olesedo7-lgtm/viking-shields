@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viking Shields - Мастерская Щитов</title>
+    <style>
+        /* --- НАСТРОЙКИ ДИЗАЙНА --- */
+        :root {
+            --wood: #8B4513;       /* Цвет дерева */
+            --metal: #C0C0C0;      /* Цвет металла */
+            --dark: #1a1a1a;       /* Темный фон */
+            --light: #f0f0f0;      /* Светлый текст */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid var(--wood);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--metal);
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        /* Меню навигации */
+        nav {
+            background-color: #000;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover { color: var(--wood); }
+
+        /* Сетка товаров */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Адаптивная сетка */
+            gap: 25px;
+        }
+
+        /* Карточка товара */
+        .product-card {
+            background-color: #252525;
+            border: 1px solid #444;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--wood);
+        }
+
+        /* Настройки для картинки, чтобы она не ломала дизайн */
+        .product-img {
+            width: 100%;
+            height: 250px;       /* Фиксированная высота */
+            object-fit: cover;   /* Обрезает лишнее, сохраняя пропорции */
+            display: block;
+            background-color: #333;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+            color: var(--metal);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #bbb;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--wood);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--wood);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn:hover { background-color: #a0522d; }
+
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            border-top: 3px solid var(--wood);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
+    <header>
+        <h1>Viking Shields</h1>
+        <p>Аутентичные щиты и наборы для реконструкции</p>
+    </header>
+
+    <div class="container" id="catalog">
+        <h2 style="text-align: center; color: var(--metal); margin-bottom: 30px;">Наши изделия</h2>
+        
+        <div class="products-grid">
+            
+            <!-- ТОВАР 1 -->
+            <div class="product-card">
+                <!-- ВАЖНО: Замените shield1.jpg на имя вашего файла -->
+                <img src="shield1.jpg" alt="Щит Волк" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Щит "Северный Волк"</h3>
+                    <p class="product-desc">Диаметр 90 см. Липовая основа, натуральная кожа, ручная роспись.</p>
+                    <span class="price">12 500 ₽</span>
+                    <button class="btn" onclick="alert('Товар добавлен!')">В корзину</button>
+                </div>
+            </div>
+
+            <!-- ТОВАР 2 -->
+            <div class="product-card">
+                <!-- Замените shield2.jpg на имя вашего файла -->
+                <img src="shield2.jpg" alt="Набор Ярл" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Набор воина "Ярл"</h3>
+                    <p class="product-desc">Щит, тренировочный меч и кожаный наруч. Полный комплект для старта.</p>
+                    <span class="price">24 900 ₽</span>
+                    <button class="btn" onclick="alert('Товар добавлен!')">В корзину</button>
+                </div>
+            </div>
+
+            <!-- ТОВАР 3 -->
+            <div class="product-card">
+                <!-- Замените shield3.jpg на имя вашего файла -->
+                <img src="shield3.jpg" alt="Щит Валькирия" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Щит "Валькирия"</h3>
+                    <p class="product-desc">Усиленный кант, металлический умбон. Дизайн с рунами защиты.</p>
+                    <span class="price">15 000 ₽</span>
+                    <a href="https://wa.me/79151122391?text=Здравствуйте, хочу заказать Щит Валькирия" class="btn">Заказать в WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="contacts">
+        <h3>Свяжитесь с нами</h3>
+        <p>Телефон / WhatsApp: +7 915 112 23 91</p>
+        <p>Доставка по всей России</p>
+        <p>&copy; 2026 Viking Shields Workshop</p>
+    </footer>     <!-- РАЗДЕЛ О МАСТЕРСКОЙ -->
+    <div class="container" id="about">
+        <h2 style="text-align: center; color: var(--metal); margin-bottom: 30px;">О нашей мастерской</h2>
+        <div style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <!-- Сюда можно вставить ваше фото за работой, например master.jpg -->
+                <img src="shield4.jpg" alt="Мастер за работой" style="width: 100%; border-radius: 8px; border: 2px solid var(--wood);">
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: var(--wood);">Традиции и качество</h3>
+                <p style="line-height: 1.6; color: #ccc;">
+                    Мы не просто делаем сувениры. Мы возрождаем ремесло викингов. Каждый щит изготавливается вручную из цельного массива липы толщиной 12 мм. 
+                    <br><br>
+                    <strong>Наши материалы:</strong>
+                    <ul style="color: #bbb; padding-left: 20px;">
+                        <li>Натуральная кожа для обтяжки;</li>
+                        <li>Льняное масло и воск для пропитки;</li>
+                        <li>Стальные умбоны собственного производства.</li>
+                    </ul>
+                    Наши изделия проходят проверку на полигонах исторической реконструкции.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ КОНТАКТЫ И ДОСТАВКА -->
+    <div class="container" id="contacts" style="margin-top: 60px;">
+        <h2 style="text-align: center; color: var(--metal); margin-bottom: 30px;">Контакты и Доставка</h2>
+        
+        <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            
+            <!-- Блок связи -->
+            <div class="product-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--wood);">Связаться с нами</h3>
+                <p>Есть вопросы по размерам или дизайну?</p>
+                <p style="font-size: 1.2rem; font-weight: bold;">+7 (999) 000-00-00</p>
+                <a href="https://wa.me/79990000000" class="btn" style="background-color: #25D366;">Написать в WhatsApp</a>
+            </div>
+
+            <!-- Блок доставки -->
+            <div class="product-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--wood);">Доставка</h3>
+                <p>Отправляем по всей России:</p>
+                <ul style="text-align: left; color: #bbb; padding-left: 20px;">
+                    <li>СДЭК (до пункта выдачи)</li>
+                    <li>Почта России</li>
+                    <li>Яндекс Доставка</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: #888;">Упаковываем в жесткие тубусы для сохранности.</p>
+            </div>
+
+            <!-- Блок адреса -->
+            <div class="product-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--wood);">Адрес</h3>
+                <p>г. Набережные Челны</p>
+                <p>ул. Примерная, д. 1</p>
+                <p style="color: #888; font-size: 0.9rem;">(Самовывоз по договоренности)</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
